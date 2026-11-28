@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.sculpture {
+  --px: 0px;
+  --py: 0px;
+  position: relative;
+  width: 100%;
+  max-width: 29rem;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.sculpture__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sculpture__grid {
+  animation: atlo-fade-in 760ms var(--ease-architectural) 520ms both;
+}
+
+.sculpture__echo {
+  transform: translate(calc(var(--px) * -1.4), calc(var(--py) * -1.4));
+  animation: atlo-fade-in 760ms var(--ease-architectural) 420ms both;
+}
+
+.sculpture__modules {
+  transform: translate(var(--px), var(--py));
+}
+
+.sculpture__quad {
+  animation-duration: var(--duration-assembly);
+  animation-timing-function: var(--ease-architectural);
+  animation-fill-mode: both;
+}
+
+.sculpture__quad--1 {
+  animation-name: atlo-mod-1;
+  animation-delay: 340ms;
+}
+
+.sculpture__quad--2 {
+  animation-name: atlo-mod-2;
+  animation-delay: 420ms;
+}
+
+.sculpture__quad--3 {
+  animation-name: atlo-mod-3;
+  animation-delay: 500ms;
+}
+
+.sculpture__quad--4 {
+  animation-name: atlo-mod-4;
+  animation-delay: 580ms;
+}
+
+.sculpture__labels {
+  animation: atlo-fade-in 640ms var(--ease-architectural) 720ms both;
+}
+
+.sculpture__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  fill: var(--color-text-secondary);
+}
+
+@keyframes atlo-mod-1 {
+  from {
+    opacity: 0;
+    transform: translate(-15px, -15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes atlo-mod-2 {
+  from {
+    opacity: 0;
+    transform: translate(15px, -15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes atlo-mod-3 {
+  from {
+    opacity: 0;
+    transform: translate(-15px, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes atlo-mod-4 {
+  from {
+    opacity: 0;
+    transform: translate(15px, 15px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media (max-width: 479px) {
+  .sculpture {
+    max-width: 20rem;
+  }
+
+  .sculpture__labels {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpture__echo,
+  .sculpture__modules {
+    transform: none;
+  }
+}

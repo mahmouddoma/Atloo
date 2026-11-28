@@ -1,0 +1,81 @@
+<section
+  id="expertise"
+  class="exp atlo-section"
+  aria-labelledby="expertise-heading"
+>
+  <div class="atlo-container">
+    <div class="atlo-grid exp__head">
+      <div class="exp__head-main">
+        <p class="exp__kicker">{{ i18n.t().expertise.kicker }}</p>
+        <h2 id="expertise-heading" class="exp__headline">
+          {{ i18n.t().expertise.headline }}
+        </h2>
+      </div>
+
+      <p class="exp__intro">
+        {{ i18n.t().expertise.intro }}
+      </p>
+    </div>
+
+    <ol
+      class="exp__list"
+      [attr.aria-label]="i18n.t().expertise.listAria"
+      (pointerleave)="onPointerLeave()"
+    >
+      @for (item of i18n.t().expertise.items; track item.id) {
+        <li
+          class="exp__row"
+          [class.exp__row--open]="activeId() === item.id"
+          [class.exp__row--dimmed]="isDimmed(item.id)"
+          (pointerenter)="onPointerEnter($event, item.id)"
+        >
+          <button
+            type="button"
+            class="exp__trigger"
+            [attr.aria-expanded]="activeId() === item.id"
+            [attr.aria-controls]="'exp-panel-' + item.id"
+            (click)="toggleItem(item.id)"
+          >
+            <span class="exp__title">{{ item.title }}</span>
+            <span class="exp__scope">{{ item.scope }}</span>
+            <span class="exp__indicator" aria-hidden="true">
+              <span class="exp__indicator-h"></span>
+              <span class="exp__indicator-v"></span>
+            </span>
+          </button>
+
+          <div
+            #panelEl
+            [id]="'exp-panel-' + item.id"
+            class="exp__panel"
+            [attr.data-item-id]="item.id"
+            [attr.aria-hidden]="activeId() !== item.id"
+          >
+            <div class="exp__panel-inner">
+              <div class="exp__narrative">
+                <p class="exp__summary">{{ item.summary }}</p>
+                <p class="exp__outcome">{{ item.outcome }}</p>
+              </div>
+
+              <div class="exp__details">
+                <div class="exp__block">
+                  <span class="exp__label">{{ i18n.t().expertise.deliverablesLabel }}</span>
+                  <ul class="exp__deliverables">
+                    @for (deliv of item.deliverables; track $index) {
+                      <li>{{ deliv }}</li>
+                    }
+                  </ul>
+                </div>
+
+                <div class="exp__block">
+                  <span class="exp__label">{{ i18n.t().expertise.stackLabel }}</span>
+                  <p class="exp__stack" dir="ltr">{{ item.stack }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

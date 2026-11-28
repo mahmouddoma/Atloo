@@ -1,0 +1,81 @@
+<header
+  class="navbar"
+  [class.navbar--floating]="isFloating()"
+  [class.navbar--hidden]="!introReady()"
+>
+  <div class="navbar__shell">
+    <div class="navbar__inner">
+      <a
+        href="#hero"
+        class="navbar__brand"
+        dir="ltr"
+        [attr.aria-label]="i18n.t().nav.logoAria"
+        (click)="onLogoClick($event)"
+      >
+        <img
+          src="brand/logos/logo-horizontal-light.svg"
+          alt="atlo"
+          width="96"
+          height="29"
+          class="navbar__logo"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="navbar__nav" [attr.aria-label]="i18n.t().nav.primaryLabel">
+        <ul class="navbar__list">
+          @for (item of navItems; track item.id) {
+            <li>
+              <a
+                [href]="item.href"
+                class="navbar__link"
+                [class.navbar__link--active]="activeSection() === item.id"
+                [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+                (click)="onNavClick($event, item.id)"
+              >
+                <span>{{ i18n.t().nav.items[item.id] }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="navbar__lang"
+          [attr.aria-label]="i18n.t().nav.switchLangLabel"
+          (click)="onToggleLang()"
+        >
+          {{ i18n.t().nav.switchLangText }}
+        </button>
+
+        <a
+          href="#explore"
+          class="navbar__cta"
+          [class.navbar__cta--active]="activeSection() === 'contact'"
+          (click)="onCtaClick($event)"
+        >
+          <span>{{ i18n.t().nav.startProject }}</span>
+          <span class="navbar__cta-arrow" aria-hidden="true">
+            {{ i18n.isRtl() ? '↖' : '↗' }}
+          </span>
+        </a>
+
+        <button
+          #menuTrigger
+          type="button"
+          class="navbar__trigger"
+          [class.navbar__trigger--open]="mobileMenuOpen()"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="atlo-mobile-nav"
+          [attr.aria-label]="mobileMenuOpen() ? i18n.t().nav.closeMenu : i18n.t().nav.openMenu"
+          (click)="toggleMobileMenu.emit()"
+        >
+          <span class="navbar__trigger-line" aria-hidden="true"></span>
+          <span class="navbar__trigger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

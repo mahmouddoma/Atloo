@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ATLO Design System — Global Tokens
+   Monochromatic architectural palette & Swiss grid foundation
+   ========================================================================== */
+
+:root {
+  /* Core Monochromatic Palette */
+  --atlo-primary-dark: #06141b;
+  --atlo-secondary-dark: #11212d;
+  --atlo-surface: #253745;
+  --atlo-muted-slate: #4a5c6a;
+  --atlo-secondary-neutral: #9ba8ab;
+  --atlo-soft-neutral: #ccd0cf;
+
+  /* Semantic Color Tokens */
+  --color-bg-primary: var(--atlo-primary-dark);
+  --color-bg-secondary: var(--atlo-secondary-dark);
+  --color-surface: var(--atlo-surface);
+  --color-muted: var(--atlo-muted-slate);
+  --color-text-primary: var(--atlo-soft-neutral);
+  --color-text-secondary: var(--atlo-secondary-neutral);
+  --color-text-inverse: var(--atlo-primary-dark);
+
+  /* Structural Borders */
+  --border-subtle: rgba(74, 92, 106, 0.26);
+  --border-default: rgba(74, 92, 106, 0.48);
+  --border-strong: var(--atlo-muted-slate);
+  --border-width-hairline: 1px;
+
+  /* Focus Ring */
+  --focus-ring-color: var(--atlo-soft-neutral);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Typography Scale (Composed Editorial Proportions) */
+  --text-display: clamp(2.25rem, 1.25rem + 3.4vw, 4.5rem);
+  --text-h1: clamp(1.875rem, 1.2rem + 2.4vw, 3.5rem);
+  --text-h2: clamp(1.625rem, 1.1rem + 1.8vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.02rem + 0.6vw, 1.5rem);
+  --text-body-lg: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  --text-body: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-sm: 0.84375rem;
+  --text-mono: clamp(0.6875rem, 0.66rem + 0.08vw, 0.75rem);
+
+  /* Line Heights & Tracking */
+  --leading-display: 1.02;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.02em;
+  --tracking-mono: 0.1em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout & Container */
+  --container-max: 1440px;
+  --container-gutter: clamp(1.25rem, 4vw, 4rem);
+  --grid-gap: clamp(1rem, 2vw, 2rem);
+  --header-height: 5rem;
+  --header-height-compact: 4.25rem;
+
+  /* Corner Radii (Architectural: sharp to subtle) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Motion Durations & Easing */
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+  --duration-assembly: 880ms;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-grid: 2;
+  --z-content: 10;
+  --z-header: 100;
+  --z-mobile-nav: 200;
+  --z-skip-link: 300;
+}

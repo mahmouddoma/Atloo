@@ -1,0 +1,66 @@
+<section
+  #sectionRef
+  id="about"
+  class="wwa atlo-section"
+  aria-labelledby="who-we-are-heading"
+>
+  <div class="atlo-container">
+    <p class="wwa__kicker">{{ i18n.t().whoWeAre.kicker }}</p>
+
+    <!-- Scroll-Lit Editorial Manifesto -->
+    <h2 id="who-we-are-heading" class="wwa__manifesto">
+      @for (line of i18n.t().whoWeAre.manifestoLines; track $index) {
+        <span class="wwa__phrase">{{ line }}</span>
+      }
+    </h2>
+
+    <!-- Interactive ATLO Lifecycle + Live Software System Preview -->
+    <div class="atlo-grid wwa__dna">
+      <div class="wwa__dna-nav">
+        <p class="wwa__dna-kicker">{{ i18n.t().whoWeAre.dnaKicker }}</p>
+
+        <div
+          class="wwa__tabs"
+          role="tablist"
+          [attr.aria-label]="i18n.t().whoWeAre.dnaTabsAria"
+        >
+          @for (phase of i18n.t().whoWeAre.phases; track phase.id) {
+            <button
+              type="button"
+              role="tab"
+              class="wwa__tab"
+              [class.wwa__tab--active]="activePhaseId() === phase.id"
+              [attr.aria-selected]="activePhaseId() === phase.id"
+              [attr.aria-controls]="'wwa-panel-' + phase.id"
+              (click)="selectPhase(phase.id)"
+              (pointerenter)="onPhaseHover($event, phase.id)"
+            >
+              <span class="wwa__tab-title">{{ phase.title }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div
+        #panelRef
+        class="wwa__panel"
+        role="tabpanel"
+        [id]="'wwa-panel-' + activePhase().id"
+        aria-live="polite"
+      >
+        <h3 class="wwa__panel-headline">{{ activePhase().headline }}</h3>
+        <p class="wwa__panel-desc">{{ activePhase().description }}</p>
+
+        <ul class="wwa__deliverables">
+          @for (item of activePhase().deliverables; track $index) {
+            <li class="wwa__deliverable">{{ item }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="wwa__media">
+        <app-lifecycle-preview [phase]="activePhaseId()" />
+      </div>
+    </div>
+  </div>
+</section>

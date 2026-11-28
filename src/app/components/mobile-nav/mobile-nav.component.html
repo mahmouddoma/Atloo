@@ -1,0 +1,78 @@
+@if (isOpen()) {
+  <div
+    #dialogEl
+    id="atlo-mobile-nav"
+    class="mobile-nav"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="i18n.t().nav.mobileLabel"
+  >
+    <div class="mobile-nav__header">
+      <div class="atlo-container mobile-nav__header-inner">
+        <img
+          src="brand/logos/logo-horizontal-light.svg"
+          alt="atlo"
+          width="96"
+          height="29"
+          dir="ltr"
+          class="mobile-nav__logo"
+        />
+        <button
+          #closeBtn
+          type="button"
+          class="mobile-nav__close"
+          [attr.aria-label]="i18n.t().nav.closeMenu"
+          (click)="closed.emit()"
+        >
+          <span class="mobile-nav__close-line" aria-hidden="true"></span>
+          <span class="mobile-nav__close-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="atlo-container mobile-nav__body">
+      <nav class="mobile-nav__nav" [attr.aria-label]="i18n.t().nav.mobileLabel">
+        <ol class="mobile-nav__list">
+          @for (item of navItems; track item.id; let i = $index) {
+            <li class="mobile-nav__item" [style.--stagger-index]="i">
+              <a
+                [href]="item.href"
+                class="mobile-nav__link"
+                [class.mobile-nav__link--active]="activeSection() === item.id"
+                [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+                (click)="onNavClick($event, item.id)"
+              >
+                <span class="mobile-nav__num" aria-hidden="true">{{ item.index }}</span>
+                <span class="mobile-nav__text">{{ i18n.t().nav.items[item.id] }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </nav>
+
+      <div class="mobile-nav__cta-wrap">
+        <a
+          href="#explore"
+          class="mobile-nav__cta"
+          (click)="onCtaClick($event)"
+        >
+          <span>{{ i18n.t().nav.startProject }}</span>
+          <span aria-hidden="true">{{ i18n.isRtl() ? '↖' : '↗' }}</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-nav__lang"
+          [attr.aria-label]="i18n.t().nav.switchLangLabel"
+          (click)="i18n.toggleLanguage()"
+        >
+          {{ i18n.t().nav.switchLangText }}
+        </button>
+      </div>
+
+      <footer class="mobile-nav__footer">
+        <span>{{ i18n.t().hero.disciplines }}</span>
+      </footer>
+    </div>
+  </div>
+}

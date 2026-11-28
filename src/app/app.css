@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background-color: var(--color-bg-primary);
+}
+
+.continuation {
+  background-color: var(--color-bg-primary);
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.continuation__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.continuation__status {
+  color: var(--color-text-secondary);
+}
+
+.continuation__mail {
+  color: var(--color-text-primary);
+  transition: opacity var(--duration-fast) var(--ease-architectural);
+}
+
+.continuation__mail:hover,
+.continuation__mail:focus-visible {
+  opacity: 0.75;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: clamp(1.25rem, 3vw, 2rem);
+  inset-inline-end: clamp(1.25rem, 3vw, 2rem);
+  z-index: var(--z-header);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(17, 33, 45, 0.92);
+  border: 1px solid rgba(74, 92, 106, 0.32);
+  color: var(--color-text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(6, 20, 27, 0.42);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition:
+    opacity 320ms var(--ease-architectural),
+    transform 320ms var(--ease-architectural),
+    border-color var(--duration-fast) var(--ease-architectural),
+    background-color var(--duration-fast) var(--ease-architectural);
+}
+
+.back-to-top--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+}
+
+.back-to-top__arrow {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform var(--duration-fast) var(--ease-architectural);
+}
+
+.back-to-top:hover .back-to-top__arrow {
+  transform: translateY(-2px);
+}

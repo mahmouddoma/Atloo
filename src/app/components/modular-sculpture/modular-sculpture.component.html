@@ -1,0 +1,162 @@
+<div
+  #stageRef
+  class="sculpture"
+  role="img"
+  aria-label="ATLO modular architectural composition representing Assembly, Test, Launch, and Operations"
+>
+  <svg
+    class="sculpture__svg"
+    viewBox="0 0 440 440"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <clipPath id="atlo-q1">
+        <rect x="0" y="0" width="91" height="90" />
+      </clipPath>
+      <clipPath id="atlo-q2">
+        <rect x="91" y="0" width="91" height="90" />
+      </clipPath>
+      <clipPath id="atlo-q3">
+        <rect x="0" y="90" width="91" height="90" />
+      </clipPath>
+      <clipPath id="atlo-q4">
+        <rect x="91" y="90" width="91" height="90" />
+      </clipPath>
+    </defs>
+
+    <!-- Layer 1: Architectural Datum Grid & Registration Marks -->
+    <g class="sculpture__grid">
+      <rect
+        x="36"
+        y="36"
+        width="368"
+        height="368"
+        stroke="#253745"
+        stroke-width="1"
+      />
+      <rect
+        x="88"
+        y="88"
+        width="264"
+        height="264"
+        fill="#11212D"
+        fill-opacity="0.55"
+        stroke="#253745"
+        stroke-width="1"
+      />
+
+      <!-- Primary center axes -->
+      <line x1="220" y1="16" x2="220" y2="424" stroke="#253745" stroke-width="1" />
+      <line x1="16" y1="220" x2="424" y2="220" stroke="#253745" stroke-width="1" />
+
+      <!-- 45-degree modular construction lines -->
+      <line
+        x1="36"
+        y1="36"
+        x2="404"
+        y2="404"
+        stroke="#4A5C6A"
+        stroke-width="0.75"
+        stroke-opacity="0.32"
+        stroke-dasharray="3 5"
+      />
+      <line
+        x1="404"
+        y1="36"
+        x2="36"
+        y2="404"
+        stroke="#4A5C6A"
+        stroke-width="0.75"
+        stroke-opacity="0.32"
+        stroke-dasharray="3 5"
+      />
+
+      <!-- Corner registration crosshairs -->
+      <path d="M30 36H42M36 30V42" stroke="#4A5C6A" stroke-width="1" />
+      <path d="M398 36H410M404 30V42" stroke="#4A5C6A" stroke-width="1" />
+      <path d="M30 404H42M36 398V410" stroke="#4A5C6A" stroke-width="1" />
+      <path d="M398 404H410M404 398V410" stroke="#4A5C6A" stroke-width="1" />
+    </g>
+
+    <!-- Layer 2: Structural Echo Wireframe (Architectural Depth) -->
+    <g class="sculpture__echo">
+      <g transform="translate(88 89) scale(1.45)">
+        <path
+          [attr.d]="symbolPath"
+          fill="none"
+          stroke="#4A5C6A"
+          stroke-width="0.75"
+          stroke-opacity="0.4"
+          stroke-linejoin="miter"
+        />
+      </g>
+    </g>
+
+    <!-- Layer 3: Four Interconnected ATLO Modules (Assembly / Test / Launch / Operations) -->
+    <g class="sculpture__modules">
+      <g transform="translate(105 106) scale(1.265)">
+        <!-- Module 01: Assembly (Top-Left, Solid Primary) -->
+        <g class="sculpture__quad sculpture__quad--1">
+          <g clip-path="url(#atlo-q1)">
+            <path
+              [attr.d]="symbolPath"
+              fill="#CCD0CF"
+              fill-rule="evenodd"
+            />
+          </g>
+        </g>
+
+        <!-- Module 02: Test (Top-Right, Hollow Architectural Frame) -->
+        <g class="sculpture__quad sculpture__quad--2">
+          <g clip-path="url(#atlo-q2)">
+            <path
+              [attr.d]="symbolPath"
+              fill="#11212D"
+              fill-rule="evenodd"
+              stroke="#CCD0CF"
+              stroke-width="1.9"
+              stroke-linejoin="miter"
+            />
+          </g>
+        </g>
+
+        <!-- Module 03: Launch (Bottom-Left, Surface Solid + Secondary Outline) -->
+        <g class="sculpture__quad sculpture__quad--3">
+          <g clip-path="url(#atlo-q3)">
+            <path
+              [attr.d]="symbolPath"
+              fill="#253745"
+              fill-rule="evenodd"
+              stroke="#9BA8AB"
+              stroke-width="1.35"
+              stroke-linejoin="miter"
+            />
+          </g>
+        </g>
+
+        <!-- Module 04: Operations (Bottom-Right, Solid Counterbalance) -->
+        <g class="sculpture__quad sculpture__quad--4">
+          <g clip-path="url(#atlo-q4)">
+            <path
+              [attr.d]="symbolPath"
+              fill="#CCD0CF"
+              fill-rule="evenodd"
+            />
+          </g>
+        </g>
+      </g>
+
+      <!-- Center datum lock -->
+      <rect x="217" y="217" width="6" height="6" fill="#06141B" stroke="#9BA8AB" stroke-width="1" />
+    </g>
+
+    <!-- Layer 4: Technical Module Callouts -->
+    <g class="sculpture__labels" aria-hidden="true">
+      <text x="48" y="60" class="sculpture__label">01 / ASSEMBLY</text>
+      <text x="392" y="60" text-anchor="end" class="sculpture__label">02 / TEST</text>
+      <text x="48" y="388" class="sculpture__label">03 / LAUNCH</text>
+      <text x="392" y="388" text-anchor="end" class="sculpture__label">04 / OPERATIONS</text>
+    </g>
+  </svg>
+</div>

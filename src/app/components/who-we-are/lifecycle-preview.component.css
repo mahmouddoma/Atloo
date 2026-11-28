@@ -1,0 +1,20 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.mark {
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}

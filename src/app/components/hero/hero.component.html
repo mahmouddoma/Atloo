@@ -1,0 +1,126 @@
+<section #heroRoot id="hero" class="hero" aria-labelledby="hero-heading">
+  <div class="atlo-container hero__inner">
+    <div class="atlo-grid hero__main">
+      <!-- Editorial Statement Column -->
+      <div class="hero__content-col">
+        <p class="hero__brand-note hero__reveal-fade">
+          {{ i18n.t().hero.kicker }}
+        </p>
+
+        <h1 id="hero-heading" class="hero__headline">
+          <span class="atlo-line-mask">
+            <span class="hero__line hero__reveal-line">{{ i18n.t().hero.headlineLine1 }}</span>
+          </span>
+          <span class="atlo-line-mask">
+            <span class="hero__line hero__line--muted hero__reveal-line">{{ i18n.t().hero.headlineLine2 }}</span>
+          </span>
+        </h1>
+
+        <p class="hero__mission hero__reveal-fade">
+          {{ i18n.t().hero.mission }}
+        </p>
+
+        <div class="hero__actions hero__reveal-fade">
+          <a
+            href="#explore"
+            class="hero__primary"
+            (click)="onExploreWork($event)"
+          >
+            <span>{{ i18n.t().hero.primaryCta }}</span>
+            <span class="hero__arrow" aria-hidden="true">
+              {{ i18n.isRtl() ? '←' : '→' }}
+            </span>
+          </a>
+
+          <a
+            href="#explore"
+            class="hero__secondary"
+            (click)="onStartConversation($event)"
+          >
+            <span>{{ i18n.t().hero.secondaryCta }}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated ATLO Logo Column -->
+      <div class="hero__brand-col">
+        <div
+          #logoStage
+          class="hero__logo-stage"
+          dir="ltr"
+          role="img"
+          aria-label="atlo"
+        >
+          <svg
+            class="hero__logo-svg"
+            viewBox="0 0 595 180"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <clipPath id="hero-q1"><rect x="0" y="0" width="91" height="90" /></clipPath>
+              <clipPath id="hero-q2"><rect x="91" y="0" width="91" height="90" /></clipPath>
+              <clipPath id="hero-q3"><rect x="0" y="90" width="91" height="90" /></clipPath>
+              <clipPath id="hero-q4"><rect x="91" y="90" width="91" height="90" /></clipPath>
+            </defs>
+
+            <g class="atlo-sym">
+              <g class="atlo-q1" clip-path="url(#hero-q1)">
+                <path [attr.d]="symbolPath" fill="#CCD0CF" fill-rule="evenodd" />
+              </g>
+              <g class="atlo-q2" clip-path="url(#hero-q2)">
+                <path [attr.d]="symbolPath" fill="#CCD0CF" fill-rule="evenodd" />
+              </g>
+              <g class="atlo-q3" clip-path="url(#hero-q3)">
+                <path [attr.d]="symbolPath" fill="#CCD0CF" fill-rule="evenodd" />
+              </g>
+              <g class="atlo-q4" clip-path="url(#hero-q4)">
+                <path [attr.d]="symbolPath" fill="#CCD0CF" fill-rule="evenodd" />
+              </g>
+              <path
+                class="atlo-sym-stroke"
+                [attr.d]="symbolPath"
+                fill="none"
+                stroke="#CCD0CF"
+                stroke-width="2.2"
+                stroke-linejoin="miter"
+              />
+            </g>
+
+            <g class="atlo-word" transform="translate(-215 -422)">
+              @for (letter of letterPaths; track letter.id) {
+                <path
+                  class="atlo-letter-fill"
+                  [attr.d]="letter.d"
+                  fill="#CCD0CF"
+                  fill-rule="evenodd"
+                />
+                <path
+                  class="atlo-letter-stroke"
+                  [attr.d]="letter.d"
+                  fill="none"
+                  stroke="#CCD0CF"
+                  stroke-width="2.4"
+                  stroke-linejoin="miter"
+                />
+              }
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <span class="hero__disciplines">{{ i18n.t().hero.disciplines }}</span>
+      <a
+        href="#about"
+        class="hero__scroll"
+        (click)="onScrollExplore($event)"
+      >
+        <span>{{ i18n.t().hero.scroll }}</span>
+        <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+      <span class="hero__foot-spacer" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>

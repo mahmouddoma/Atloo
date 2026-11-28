@@ -1,0 +1,158 @@
+/* ==========================================================================
+   ATLO Design System — Reusable Architectural Layout Primitives
+   12-col Desktop (>=1024px) | 8-col Tablet (768–1023px) | 4-col Mobile (<768px)
+   ========================================================================== */
+
+.atlo-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.atlo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .atlo-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .atlo-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.atlo-section {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.atlo-rule {
+  width: 100%;
+  height: var(--border-width-hairline);
+  background-color: var(--border-subtle);
+  border: 0;
+  margin: 0;
+}
+
+.atlo-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.24em 0.18em;
+  margin-block: -0.24em -0.18em;
+}
+
+.atlo-section-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: clamp(2.25rem, 5vw, 4.25rem);
+}
+
+.atlo-section-header__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.atlo-section-header__rule {
+  height: var(--border-width-hairline);
+  background-color: var(--border-subtle);
+  transform-origin: left center;
+}
+
+/* Editorial Eyebrow / Technical Identifier */
+.atlo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.atlo-eyebrow__mark {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+/* Architectural Buttons */
+.atlo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-xs);
+  border: var(--border-width-hairline) solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-architectural),
+    border-color var(--duration-fast) var(--ease-architectural),
+    color var(--duration-fast) var(--ease-architectural);
+  white-space: nowrap;
+}
+
+.atlo-btn--primary {
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-text-primary);
+}
+
+.atlo-btn--primary:hover {
+  background-color: #dde0df;
+  border-color: #dde0df;
+}
+
+.atlo-btn--secondary {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--border-default);
+}
+
+.atlo-btn--secondary:hover {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-text-secondary);
+}
+
+.atlo-btn__arrow {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-architectural);
+}
+
+.atlo-btn:hover .atlo-btn__arrow--right {
+  transform: translateX(3px);
+}
+
+.atlo-btn:hover .atlo-btn__arrow--diag {
+  transform: translate(2px, -2px);
+}
